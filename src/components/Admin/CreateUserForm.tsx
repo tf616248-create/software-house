@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState } from "react";
 import {
   Box,
   Button,
@@ -10,25 +10,28 @@ import {
   Stack,
   TextField,
   Typography,
-} from '@mui/material';
+} from "@mui/material";
 
 interface CreateUserFormProps {
   onUserCreated: (userData: any) => void;
   isSubmitting?: boolean;
 }
 
-const CreateUserForm: React.FC<CreateUserFormProps> = ({ onUserCreated, isSubmitting = false }) => {
+const CreateUserForm: React.FC<CreateUserFormProps> = ({
+  onUserCreated,
+  isSubmitting = false,
+}) => {
   const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    password: '',
-    role: 'agent' // ברירת מחדל
+    name: "",
+    email: "",
+    password: "",
+    role: "agent",
   });
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     onUserCreated(formData);
-    setFormData({ name: '', email: '', password: '', role: 'agent' }); // איפוס טופס
+    setFormData({ name: "", email: "", password: "", role: "agent" });
   };
 
   return (
@@ -52,7 +55,9 @@ const CreateUserForm: React.FC<CreateUserFormProps> = ({ onUserCreated, isSubmit
             label="אימייל"
             type="email"
             value={formData.email}
-            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            onChange={(e) =>
+              setFormData({ ...formData, email: e.target.value })
+            }
             required
             fullWidth
             disabled={isSubmitting}
@@ -62,7 +67,9 @@ const CreateUserForm: React.FC<CreateUserFormProps> = ({ onUserCreated, isSubmit
             label="סיסמה"
             type="password"
             value={formData.password}
-            onChange={(e) => setFormData({ ...formData, password: e.target.value })}
+            onChange={(e) =>
+              setFormData({ ...formData, password: e.target.value })
+            }
             required
             fullWidth
             disabled={isSubmitting}
@@ -74,7 +81,9 @@ const CreateUserForm: React.FC<CreateUserFormProps> = ({ onUserCreated, isSubmit
               labelId="create-user-role-label"
               label="תפקיד"
               value={formData.role}
-              onChange={(e) => setFormData({ ...formData, role: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, role: e.target.value })
+              }
             >
               <MenuItem value="agent">סוכן (agent)</MenuItem>
               <MenuItem value="admin">מנהל (admin)</MenuItem>
@@ -82,7 +91,12 @@ const CreateUserForm: React.FC<CreateUserFormProps> = ({ onUserCreated, isSubmit
             </Select>
           </FormControl>
 
-          <Button type="submit" variant="contained" fullWidth disabled={isSubmitting}>
+          <Button
+            type="submit"
+            variant="contained"
+            fullWidth
+            disabled={isSubmitting}
+          >
             צור משתמש
           </Button>
         </Stack>

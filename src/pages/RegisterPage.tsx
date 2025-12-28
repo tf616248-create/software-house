@@ -1,7 +1,14 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useForm, Controller, type SubmitHandler } from "react-hook-form";
-import { TextField, Button, Container, Typography, Paper, Box } from "@mui/material";
+import {
+  TextField,
+  Button,
+  Container,
+  Typography,
+  Paper,
+  Box,
+} from "@mui/material";
 import { type RegisterRequest } from "../models/Auth";
 import { postRegister } from "../api/service-authentication";
 
@@ -25,11 +32,8 @@ const RegisterPage = () => {
     setSubmitError(null);
 
     try {
-      // שליחת הנתונים לשרת
       await postRegister(data.name, data.email, data.password);
-      
-      // מעבר מיידי לדף ההתחברות לאחר הצלחה
-      // replace: true מונע מהמשתמש לחזור אחורה לדף ההרשמה עם כפתור ה"חזור"
+
       navigate("/login", { replace: true });
     } catch (error) {
       setSubmitError("ההרשמה נכשלה. נא לנסות שוב.");
@@ -43,8 +47,13 @@ const RegisterPage = () => {
           הרשמה למערכת
         </Typography>
 
-        <Box component="form" onSubmit={handleSubmit(onSubmit)} noValidate sx={{ mt: 1 }}>
-          {/* שם מלא */}
+        <Box
+          component="form"
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+          sx={{ mt: 1 }}
+        >
+          {}
           <Controller
             name="name"
             control={control}
@@ -61,13 +70,16 @@ const RegisterPage = () => {
             )}
           />
 
-          {/* אימייל */}
+          {}
           <Controller
             name="email"
             control={control}
             rules={{
               required: "אימייל הוא שדה חובה",
-              pattern: { value: /^\S+@\S+$/i, message: "כתובת אימייל לא תקינה" }
+              pattern: {
+                value: /^\S+@\S+$/i,
+                message: "כתובת אימייל לא תקינה",
+              },
             }}
             render={({ field }) => (
               <TextField
@@ -81,13 +93,13 @@ const RegisterPage = () => {
             )}
           />
 
-          {/* סיסמה */}
+          {}
           <Controller
             name="password"
             control={control}
             rules={{
               required: "סיסמה היא שדה חובה",
-              minLength: { value: 6, message: "מינימום 6 תווים" }
+              minLength: { value: 6, message: "מינימום 6 תווים" },
             }}
             render={({ field }) => (
               <TextField

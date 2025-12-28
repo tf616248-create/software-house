@@ -1,6 +1,15 @@
 import { useMemo } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { Alert, Box, Button, CircularProgress, Container, Paper, Stack, Typography } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Button,
+  CircularProgress,
+  Container,
+  Paper,
+  Stack,
+  Typography,
+} from "@mui/material";
 import { useQuery } from "@tanstack/react-query";
 import { getTicketById } from "../api/service-tickets";
 import TicketComments from "../components/Tickets/TicketComments";
@@ -34,7 +43,14 @@ const TicketDetailsPage = () => {
 
   return (
     <Container maxWidth="md" sx={{ mt: 4, mb: 4 }}>
-      <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "center", mb: 2 }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          mb: 2,
+        }}
+      >
         <Typography variant="h4" sx={{ fontWeight: "bold" }}>
           Ticket #{ticketId}
         </Typography>
@@ -57,28 +73,56 @@ const TicketDetailsPage = () => {
             <Typography variant="h6" sx={{ fontWeight: "bold" }}>
               {ticket.subject}
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 1, whiteSpace: "pre-wrap" }}>
+            <Typography
+              variant="body2"
+              color="text.secondary"
+              sx={{ mt: 1, whiteSpace: "pre-wrap" }}
+            >
               {ticket.description}
             </Typography>
 
             <Box sx={{ mt: 2 }}>
-              <Typography variant="caption" color="text.secondary" display="block">
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                display="block"
+              >
                 Status: {ticket.status_name ?? "—"}
               </Typography>
-              <Typography variant="caption" color="text.secondary" display="block">
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                display="block"
+              >
                 Priority: {ticket.priority_name ?? "—"}
               </Typography>
-              <Typography variant="caption" color="text.secondary" display="block">
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                display="block"
+              >
                 Assigned to: {ticket.assigned_to ?? "—"}
               </Typography>
-              <Typography variant="caption" color="text.secondary" display="block">
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                display="block"
+              >
                 Created by: {ticket.created_by}
               </Typography>
-              <Typography variant="caption" color="text.secondary" display="block">
+              <Typography
+                variant="caption"
+                color="text.secondary"
+                display="block"
+              >
                 Created: {new Date(ticket.created_at).toLocaleString()}
               </Typography>
               {ticket.updated_at && (
-                <Typography variant="caption" color="text.secondary" display="block">
+                <Typography
+                  variant="caption"
+                  color="text.secondary"
+                  display="block"
+                >
                   Updated: {new Date(ticket.updated_at).toLocaleString()}
                 </Typography>
               )}

@@ -30,7 +30,9 @@ const UnauthorizedPage = () => {
             </Button>
             <Button
               variant="contained"
-              onClick={() => navigate(isAuthenticated ? "/dashboard" : "/login")}
+              onClick={() =>
+                navigate(isAuthenticated ? "/dashboard" : "/login")
+              }
             >
               {isAuthenticated ? "Go to Dashboard" : "Go to Login"}
             </Button>

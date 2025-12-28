@@ -1,6 +1,17 @@
-import React from 'react';
-import { Box, Button, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, Typography } from '@mui/material';
-import { type User } from '../../models/User';
+import React from "react";
+import {
+  Box,
+  Button,
+  Paper,
+  Table,
+  TableBody,
+  TableCell,
+  TableContainer,
+  TableHead,
+  TableRow,
+  Typography,
+} from "@mui/material";
+import { type User } from "../../models/User";
 
 interface UserListProps {
   users: User[];
@@ -9,8 +20,8 @@ interface UserListProps {
 
 const UserList: React.FC<UserListProps> = ({ users, onDelete }) => {
   return (
-    <Paper variant="outlined" sx={{ borderRadius: 2, overflow: 'hidden' }}>
-      <Box sx={{ p: 2, borderBottom: 1, borderColor: 'divider' }}>
+    <Paper variant="outlined" sx={{ borderRadius: 2, overflow: "hidden" }}>
+      <Box sx={{ p: 2, borderBottom: 1, borderColor: "divider" }}>
         <Typography variant="h6" sx={{ fontWeight: 700 }}>
           ניהול משתמשים במערכת
         </Typography>
@@ -32,9 +43,7 @@ const UserList: React.FC<UserListProps> = ({ users, onDelete }) => {
                 <TableCell>{user.name}</TableCell>
                 <TableCell>{user.email}</TableCell>
                 <TableCell>{user.role}</TableCell>
-                <TableCell>
-          
-                </TableCell>
+                <TableCell></TableCell>
               </TableRow>
             ))}
           </TableBody>

@@ -1,23 +1,26 @@
-import React, { useState } from 'react';
-import { 
-  Box, 
-  TextField, 
-  Button, 
-  Typography, 
-  Paper, 
-  Alert, 
-  Stack 
-} from '@mui/material';
-import { postStatus } from '../../api/service-statuses';
+import React, { useState } from "react";
+import {
+  Box,
+  TextField,
+  Button,
+  Typography,
+  Paper,
+  Alert,
+  Stack,
+} from "@mui/material";
+import { postStatus } from "../../api/service-statuses";
 
 interface AddStatusProps {
   onSuccess?: () => void;
 }
 
 export default function AddStatus({ onSuccess }: AddStatusProps) {
-  const [name, setName] = useState('');
+  const [name, setName] = useState("");
   const [loading, setLoading] = useState(false);
-  const [message, setMessage] = useState<{ type: 'success' | 'error', text: string } | null>(null);
+  const [message, setMessage] = useState<{
+    type: "success" | "error";
+    text: string;
+  } | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -25,15 +28,13 @@ export default function AddStatus({ onSuccess }: AddStatusProps) {
     setMessage(null);
 
     try {
-      // חובה להשתמש ב-await כדי שה-catch יתפוס שגיאות באמת
-      const result = await postStatus(name); 
-      
+      const result = await postStatus(name);
+
       if (result) {
-        setMessage({ type: 'success', text: 'Status added successfully!' });
-        setName('');
+        setMessage({ type: "success", text: "Status added successfully!" });
+        setName("");
         if (onSuccess) onSuccess();
 
-        // מנגנון העלמת הודעה: ההודעה תיעלם אחרי 4 שניות
         setTimeout(() => {
           setMessage(null);
         }, 4000);
@@ -41,9 +42,8 @@ export default function AddStatus({ onSuccess }: AddStatusProps) {
         throw new Error("Failed to create status");
       }
     } catch (error) {
-      setMessage({ type: 'error', text: 'Failed to add status.' });
-      
-      // גם הודעת שגיאה כדאי להעלים אחרי זמן מה כדי לא לחסום את הממשק
+      setMessage({ type: "error", text: "Failed to add status." });
+
       setTimeout(() => {
         setMessage(null);
       }, 5000);
@@ -54,10 +54,10 @@ export default function AddStatus({ onSuccess }: AddStatusProps) {
 
   return (
     <Paper elevation={2} sx={{ p: 3, mb: 3 }}>
-      <Typography variant="h6" gutterBottom sx={{ fontWeight: 'medium' }}>
+      <Typography variant="h6" gutterBottom sx={{ fontWeight: "medium" }}>
         Add New Status
       </Typography>
-      
+
       <Box component="form" onSubmit={handleSubmit} noValidate>
         <Stack direction="row" spacing={2} alignItems="flex-start">
           <TextField
@@ -70,22 +70,22 @@ export default function AddStatus({ onSuccess }: AddStatusProps) {
             required
             disabled={loading}
           />
-          <Button 
-            type="submit" 
-            variant="contained" 
+          <Button
+            type="submit"
+            variant="contained"
             disabled={loading || !name.trim()}
-            sx={{ height: '40px', minWidth: '80px' }}
+            sx={{ height: "40px", minWidth: "80px" }}
           >
             Add
           </Button>
         </Stack>
 
-        {/* הצגה מותנית של ההודעה */}
+        {}
         {message && (
-          <Alert 
-            severity={message.type} 
+          <Alert
+            severity={message.type}
             sx={{ mt: 2 }}
-            onClose={() => setMessage(null)} // מאפשר למשתמש לסגור גם ידנית ב-X
+            onClose={() => setMessage(null)}
           >
             {message.text}
           </Alert>

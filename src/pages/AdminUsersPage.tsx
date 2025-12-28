@@ -1,10 +1,18 @@
-import React from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import UserList from '../components/Admin/UserList';
-import CreateUserForm from '../components/Admin/CreateUserForm';
-import { getUsers, createUser } from '../api/service-users';
-import { Alert, Box, CircularProgress, Container, Grid, Snackbar, Typography } from '@mui/material';
-import AdminHeader from '../components/Admin/AdminHeader';
+import React from "react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import UserList from "../components/Admin/UserList";
+import CreateUserForm from "../components/Admin/CreateUserForm";
+import { getUsers, createUser } from "../api/service-users";
+import {
+  Alert,
+  Box,
+  CircularProgress,
+  Container,
+  Grid,
+  Snackbar,
+  Typography,
+} from "@mui/material";
+import AdminHeader from "../components/Admin/AdminHeader";
 
 const AdminUsersPage: React.FC = () => {
   const queryClient = useQueryClient();
@@ -12,26 +20,36 @@ const AdminUsersPage: React.FC = () => {
   const [snackbar, setSnackbar] = React.useState<{
     open: boolean;
     message: string;
-    severity: 'success' | 'error';
-  }>({ open: false, message: '', severity: 'success' });
+    severity: "success" | "error";
+  }>({ open: false, message: "", severity: "success" });
 
-  // 1. Fetch users using React Query
-  const { data: users = [], isLoading, isError } = useQuery({
-    queryKey: ['users'],
+  const {
+    data: users = [],
+    isLoading,
+    isError,
+  } = useQuery({
+    queryKey: ["users"],
     queryFn: getUsers,
   });
 
-  // 2. Create new user (Mutation)
   const mutation = useMutation({
     mutationFn: (newUser: any) =>
       createUser(newUser.name, newUser.email, newUser.password, newUser.role),
 
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['users'] });
-      setSnackbar({ open: true, message: 'User created successfully!', severity: 'success' });
+      queryClient.invalidateQueries({ queryKey: ["users"] });
+      setSnackbar({
+        open: true,
+        message: "User created successfully!",
+        severity: "success",
+      });
     },
     onError: () => {
-      setSnackbar({ open: true, message: 'Error creating user', severity: 'error' });
+      setSnackbar({
+        open: true,
+        message: "Error creating user",
+        severity: "error",
+      });
     },
   });
 
@@ -41,7 +59,7 @@ const AdminUsersPage: React.FC = () => {
 
   if (isLoading)
     return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', mt: 5 }}>
+      <Box sx={{ display: "flex", justifyContent: "center", mt: 5 }}>
         <CircularProgress />
       </Box>
     );
@@ -58,7 +76,10 @@ const AdminUsersPage: React.FC = () => {
 
         <Grid container spacing={3} alignItems="flex-start">
           <Grid size={{ xs: 12, md: 4 }}>
-            <CreateUserForm onUserCreated={handleCreateUser} isSubmitting={mutation.isPending} />
+            <CreateUserForm
+              onUserCreated={handleCreateUser}
+              isSubmitting={mutation.isPending}
+            />
           </Grid>
 
           <Grid size={{ xs: 12, md: 8 }}>
@@ -71,13 +92,13 @@ const AdminUsersPage: React.FC = () => {
         open={snackbar.open}
         autoHideDuration={3500}
         onClose={() => setSnackbar((s) => ({ ...s, open: false }))}
-        anchorOrigin={{ vertical: 'bottom', horizontal: 'center' }}
+        anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
       >
         <Alert
           onClose={() => setSnackbar((s) => ({ ...s, open: false }))}
           severity={snackbar.severity}
           variant="filled"
-          sx={{ width: '100%' }}
+          sx={{ width: "100%" }}
         >
           {snackbar.message}
         </Alert>
